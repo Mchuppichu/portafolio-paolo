@@ -1,0 +1,14 @@
+{
+  "name": "fondo-web",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Fondo: plan de carrera con cuentas, para varias personas",
+  "type": "commonjs",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "DEV=1 node --watch server/index.js",
+    "admin": "node server/admin.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

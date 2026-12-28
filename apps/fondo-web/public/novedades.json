@@ -1,0 +1,28 @@
+[
+  {
+    "version": "1.2.0",
+    "fecha": "2026-12-28",
+    "cambios": [
+      "Buscador de carreras por nombre, distancia, zona y mes, con enlace a su web.",
+      "Antes de guardar una carrera ves si llegas a tiempo, qué plan te sale y qué tiempos son realistas con tus datos.",
+      "Al crear tu plan puedes elegir la carrera y el objetivo en el mismo paso."
+    ]
+  },
+  {
+    "version": "1.1.0",
+    "fecha": "2026-12-25",
+    "cambios": [
+      "Consejos según tu plan y tus salidas, con su fuente y cuánta seguridad hay.",
+      "Un consejo del día en «Hoy» y la lista completa en «Forma»."
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "fecha": "2026-12-25",
+    "cambios": [
+      "Cuentas propias: cada persona ve solo su plan.",
+      "Conexión con Strava, salidas a mano y archivos GPX o TCX.",
+      "Planes a la medida de quien corre desde 6 km por semana."
+    ]
+  }
+]

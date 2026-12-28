@@ -1,0 +1,56 @@
+/* Consejos: reglas que miran tus datos y tu plan. Cada una dice en qué se basa y cuánta seguridad hay.
+   Para añadir uno, escribe otra regla en REGLAS. Sin fuente comprobada, se marca como «practica». */
+(function (root) {
+const pm = id => 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
+const BASE = { fuerte: 'Varios estudios lo respaldan', media: 'Hay estudios, pero no lo demuestran del todo', practica: 'Experiencia de entrenadores, no estudios' };
+const n1 = x => (Math.round(x * 10) / 10).toLocaleString('es-ES'), n0 = x => Math.round(x).toLocaleString('es-ES');
+const mm = s => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const enDias = n => n === 0 ? 'hoy' : n === 1 ? 'mañana' : 'en ' + n + ' días';
+
+/* c: { E, t (hoy), runs, other, cfg, plan, races, days, gear }. Devuelve null si no toca. p: 3 urgente, 2 útil ahora, 1 de fondo */
+const REGLAS = [
+  c => { const r = c.next; if (!r || c.dr > (r.m > 25000 ? 21 : r.m > 15000 ? 14 : 7) || c.dr < 1) return null;
+    return { id: 'descarga', p: 3, t: 'Antes de ' + r.name + ', menos kilómetros y el mismo ritmo', yo: 'Corres ' + enDias(c.dr) + '. ' + (c.avg >= 6 ? 'Tu media es de ' + n0(c.avg) + ' km por semana.' : ''), haz: 'No añadas nada a lo que marca el plan. Mantén algún tramo corto a ritmo de carrera y deja la fuerza pesada de piernas para después. Lo que no hayas entrenado ya no llega; el cansancio sí.', b: 'fuerte', ev: 'Un análisis de 14 estudios encontró mejoras al recortar entre un 41 y un 60 % los kilómetros sin bajar intensidad ni días.', src: [['Wang y otros, 2023', pm(37163550)]] }; },
+  c => { const r = c.next; if (!r || c.dr > 10) return null; const s = r.goal || c.E.predict(c.plan.V, r.m), k = s / (r.m / 1000);
+    return { id: 'salida', p: 3, t: 'Sal a tu ritmo, no al de la multitud', yo: 'Para ' + r.name + (r.goal ? ', tu objetivo sale a ' : ', tu marca de referencia da unos ') + mm(k) + ' por kilómetro.', haz: 'Pasa el primer kilómetro entre ' + mm(k) + ' y ' + mm(k + 5) + '. Desde ahí busca ' + mm(k) + ' y guarda el cambio de ritmo para el ' + (r.m > 25000 ? 'último cuarto' : 'último tercio') + '.', b: 'media', ev: 'Al comparar 24 estudios, ningún reparto del ritmo ganó con claridad. Sí perjudicó salir lento durante demasiado rato, por eso el margen es pequeño.', src: [['Ramos-Campo y otros, 2026', pm(41313565)]] }; },
+  c => { const r = c.next; if (!r || c.dr > 14 || !c.kg) return null;
+    return { id: 'cafeina', p: 2, t: 'Café antes de correr, si ya lo toleras', yo: 'Con ' + n0(c.kg) + ' kg, la dosis baja que se estudia son unos ' + n0(Math.min(400, c.kg * 3)) + ' mg.', haz: 'Tómalo una hora antes y pruébalo primero en un entreno. Si la carrera es por la tarde, cuenta con que puede quitarte sueño. Evítalo si estás en el embarazo, tienes problemas de corazón o tomas medicación que lo desaconseje.', b: 'fuerte', ev: 'La Sociedad Internacional de Nutrición Deportiva sitúa el efecto entre 3 y 6 mg por kilo, con diferencias entre personas.', src: [['Lowery y otros, 2023', pm(37498180)]] }; },
+  c => { const r = c.big; if (!r || c.db > 70 || c.db < 1) return null; const s = r.goal || c.E.predict(c.plan.V, r.m), h = s / 3600, lo = r.m > 25000 ? 45 : 30;
+    return { id: 'geles', p: c.db <= 28 ? 2 : 1, t: 'Entrena también el estómago', yo: r.name + ' te llevará cerca de ' + Math.floor(h) + ' h ' + String(Math.round(h % 1 * 60)).padStart(2, '0') + ' min.', haz: 'Apunta a ' + lo + '–60 g de hidratos por hora' + (h > 2.5 ? '; si los toleras, puedes acercarte a 90 mezclando glucosa y fructosa' : '') + '. Pruébalo en las tiradas de más de 75 minutos con los mismos geles que usarás.', b: 'fuerte', ev: 'Es la cantidad recomendada para esfuerzos largos; por encima de dos horas y media puede convenir más.', src: [['Burke y otros, 2011', pm(21660838)]] }; },
+  c => { if (c.km42 < 40 || c.mid < .3) return null;
+    return { id: 'facil', p: 2, t: 'Haz fáciles los días fáciles', yo: 'En seis semanas, cerca del ' + n0(c.mid * 100) + ' % de tus kilómetros han ido a medio gas, según el ritmo medio de cada salida.', haz: 'En los rodajes no bajes de ' + mm(c.plan.P.E[0]) + ' por kilómetro. Si no puedes hablar con frases enteras, afloja. Así llegas con piernas a las series.', b: 'media', ev: 'En 119.452 corredores de maratón, quienes acababan antes hacían más parte del volumen en zona suave. Es una relación, no prueba la causa.', src: [['Muniz-Pumares y otros, 2025', pm(39616560)]] }; },
+  c => c.row < 8 ? null : { id: 'descanso', p: 4, t: 'Regálate un día sin correr', yo: 'Llevas ' + c.row + ' días seguidos corriendo.', haz: 'Descansa ' + (c.ranToday ? 'mañana' : 'hoy') + ' o cambia la salida por un paseo. Después, reserva un día libre cada semana o cada diez días.', b: 'practica', ev: 'Ningún estudio fija un máximo de días seguidos. Es una medida de prudencia para que asimiles lo entrenado.', src: [] },
+  c => { const r = c.big; if (!r || c.db < 15 || c.long30 < 3) return null; const need = r.m > 25000 ? 30 : 18; if (c.long30 >= need) return null; const top = Math.min(need, Math.floor(c.long30 * 1.1 * 2) / 2);
+    return { id: 'larga', p: 2, t: 'Alarga la tirada larga poco a poco', yo: 'Tu salida más larga del último mes es de ' + n1(c.long30) + ' km y ' + r.name + ' llega ' + enDias(c.db) + '.', haz: 'Que la próxima no pase de ' + n1(top) + ' km' + (top < need ? ', y ve subiendo hacia ' + need : '; con eso ya llegas bien') + '. Hazla seguida y a ritmo cómodo.', b: 'media', ev: 'En 5.205 corredores, pasar más de un 10 % de la salida más larga de los últimos 30 días se asoció a más lesiones. El salto entre semanas, en cambio, no mostró relación.', src: [['Frandsen y otros, 2025', pm(40623829)]] }; },
+  c => { if (c.dr != null && c.dr <= 7) return null; const g = c.gym14 / 2;
+    return { id: 'fuerza', p: g < 1 ? 2 : 1, t: g < 1 ? 'Dos ratos de fuerza por semana' : 'Tu fuerza suma: colócala bien', yo: 'En dos semanas has registrado ' + (c.gym14 === 1 ? 'una sesión' : c.gym14 + ' sesiones') + ' de fuerza.', haz: g < 1 ? 'Empieza con 30 minutos: sentadilla, peso muerto, zancada y gemelo. Sube la carga cuando la técnica sea buena.' : 'Haz pierna pesada el mismo día que las series, después de correr, o lejos de ellas. Pocas repeticiones y buena carga ayudan más que muchas con poco peso.', b: 'fuerte', ev: 'En 16 estudios, la fuerza pesada o explosiva redujo cerca de un 4 % el gasto de energía al mismo ritmo. El orden dentro del día es criterio práctico.', src: [['Denadai y otros, 2017', pm(27497600)]] }; },
+  c => { if (!c.shoe) return null;
+    return { id: 'zapatillas', p: 1, t: 'Alterna dos pares de zapatillas', yo: 'Has hecho ' + c.shoe.n + ' de tus últimas ' + c.shoe.of + ' salidas con ' + (c.shoe.name || 'el mismo par') + (c.shoe.km ? ', que lleva ' + n0(c.shoe.km) + ' km' : '') + '.', haz: 'Usa otro par en los rodajes y deja el más rápido para series y carreras. No estrenes nada el día de la carrera.', b: 'media', ev: 'En 264 corredores, usar más de un par se asoció a un 39 % menos de riesgo de lesión. Es un solo estudio y sin sorteo.', src: [['Malisoux y otros, 2015', pm(24286345)]] }; },
+  c => ({ id: 'sueno', p: c.hard >= 2 ? 3 : 1, t: 'Si duermes mal, baja el listón', yo: c.hard >= 2 ? 'Has marcado ' + c.hard + ' sesiones como duras en la última semana.' : '', haz: 'Tras una mala noche, cambia las series por un rodaje. Si además acumulas agujetas y cansancio varios días, descansa antes de que duela.', b: 'media', ev: 'En 339 corredores seguidos seis meses, dormir peor se asoció a un 36 % más de riesgo de lesión.', src: [['Goldberg y otros, 2025', pm(41239840)]] }),
+  c => c.kg ? { id: 'proteina', p: 1, t: 'Reparte la proteína durante el día', yo: 'Con ' + n0(c.kg) + ' kg, serían unos ' + n0(c.kg * 1.8 / 5) * 5 + ' g al día.', haz: 'Pon una ración en cada comida y otra tras las sesiones largas o de fuerza. Si tienes problemas de riñón, consúltalo antes.', b: 'media', ev: 'Una revisión reciente propone cerca de 1,8 g por kilo al día en deportes de resistencia.', src: [['Witard y otros, 2025', pm(40117058)]] } : null,
+  c => { const m = +c.t.slice(5, 7); if (m < 6 || m > 9) return null;
+    return { id: 'calor', p: 2, t: 'Con calor, guíate por el esfuerzo', yo: '', haz: 'Corre a primera hora, lleva agua y olvida el ritmo exacto. Si te mareas o tienes escalofríos, para y busca sombra.', b: 'fuerte', ev: 'En siete maratones, las marcas empeoraron a medida que subía el calor, sobre todo en los corredores más lentos.', src: [['Ely y otros, 2007', pm(17473775)]] }; },
+  () => ({ id: 'cadencia', p: 1, t: 'No persigas los 180 pasos por minuto', yo: '', haz: 'Si no te duele nada, no toques la cadencia. Si te molestan las rodillas, prueba con un 5 % más de pasos y consulta con un fisio.', b: 'media', ev: 'Dar más pasos descarga la rodilla, pero una revisión de 37 estudios no pudo concluir que evite lesiones ni mejore marcas.', src: [['Anderson y otros, 2022', pm(36057913)]] })
+];
+
+function contexto(o) {
+  const { E, t, cfg, plan } = o, runs = o.runs || [], other = o.other || [], days = o.days || {}, c = { ...o, runs, other };
+  const fut = (o.races || []).filter(r => r.date >= t).sort((a, b) => a.date < b.date ? -1 : 1);
+  c.next = fut[0]; c.dr = c.next ? E.diff(c.next.date, t) : null; c.big = fut.find(r => r.m > 15000); c.db = c.big ? E.diff(c.big.date, t) : null;
+  c.kg = +cfg.kg || 0; const km = (d, f) => runs.filter(r => r.date > E.add(t, -d) && (!f || f(r))).reduce((a, r) => a + r.m / 1000, 0), pace = r => r.mov / (r.m / 1000);
+  c.avg = runs.filter(r => r.date >= E.add(t, -28) && r.date < t).reduce((a, r) => a + r.m / 1000, 0) / 4;
+  c.km42 = km(42); c.mid = c.km42 ? km(42, r => pace(r) < plan.P.E[0] - 5 && pace(r) > plan.P.T[1] + 5) / c.km42 : 0;
+  const on = new Set(runs.map(r => r.date)); c.ranToday = on.has(t); let d = c.ranToday ? t : E.add(t, -1); c.row = 0; while (on.has(d)) { c.row++; d = E.add(d, -1); }
+  c.long30 = Math.max(0, ...runs.filter(r => r.date >= E.add(t, -30)).map(r => r.m / 1000));
+  c.gym14 = new Set(other.filter(x => /Weight|Workout|Crossfit/i.test(x.type) && x.date > E.add(t, -14)).map(x => x.date).concat(Object.keys(days).filter(x => days[x].gym && x > E.add(t, -14) && x <= t))).size;
+  c.hard = Object.keys(days).filter(x => x > E.add(t, -7) && x <= t && days[x].rpe >= 4).length;
+  const l = runs.slice(-20).filter(r => r.gear), n = {}; l.forEach(r => n[r.gear] = (n[r.gear] || 0) + 1); const top = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+  if (l.length >= 10 && n[top] >= l.length * .8) { const g = (o.gear || []).find(x => x.id === top) || {}; c.shoe = { n: n[top], of: l.length, name: g.n, km: g.km }; }
+  return c;
+}
+function lista(o) { const c = contexto(o); return REGLAS.map(f => f(c)).filter(Boolean).map((x, i) => ({ ...x, i })).sort((a, b) => b.p - a.p || a.i - b.i); }
+/* el del día rota entre los más importantes, para no repetir siempre el mismo */
+function delDia(l, t, E) { const m = l.filter(x => x.p === (l[0] || {}).p); return m.length ? m[((E.num(t) % m.length) + m.length) % m.length] : null; }
+const api = { lista, delDia, BASE };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Consejos = api;
+})(typeof self !== 'undefined' ? self : this);

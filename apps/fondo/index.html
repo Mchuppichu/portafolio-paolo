@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Fondo: carrera, fuerza y mi año</title>
+<meta name="claude:search" content="Entrenador de running personal en español. Lee las actividades de Strava del corredor, crea un plan por semanas hasta su carrera objetivo y lo ajusta con lo que entrena de verdad. Tiene sesión del día con perfil de ritmo, estado de hoy, versiones corta y suave, análisis por vueltas, pausas por viaje o enfermedad, fuerza para corredores con figuras animadas, series, pesos y descansos, estrategia y modo carrera, geles, zapatillas, análisis de cada carrera con zonas de pulso y de ritmo, consejo tras cada actividad de Strava, ruta de la tirada larga, archivos para Garmin, vídeo vertical del año con todas las rutas en un globo 3D, exportación a calendario y reloj, y preguntas al entrenador. Pantalla de entrada roja con una ruta propia a gran tamaño, que se dibuja mientras carga. Directorio de marcas de ropa de running y gimnasio con favoritas. Blanco y negro con titulares enormes y rojo. También: plan de entrenamiento, training plan, running coach.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="anio.css">
+</head><body>
+<div id="gate"><b class="gw"><span>Fondo</span></b><div class="gm"><canvas id="gc" role="img"></canvas><small id="gt"></small></div>
+<section id="gl" aria-label="Cargando"><p class="gn"><span id="gp">0</span>%</p><p id="gs" role="status">Abriendo Fondo</p><button class="b" id="gz" hidden>Entrar sin esperar</button></section>
+<section id="gi" hidden><h1 id="gh">Hola</h1><p id="gy">Carrera, fuerza y tu año, con tus datos de Strava.</p><p id="ge" role="alert"></p><p id="gk" hidden><a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Abrir los conectores de Claude</a></p><button class="b main" id="go">Entrar con Strava</button><button class="b" id="gn">Entrar sin Strava</button></section></div>
+<header id="top"><b>Fondo</b><nav id="nav" aria-label="Secciones"></nav></header>
+<main id="view" aria-live="off"></main>
+<div id="y-root" hidden></div>
+<div id="toast" role="status"></div>
+<div id="rest" hidden><output id="rt">0:00</output><span id="rn"></span><button id="rs">Saltar</button></div>
+<script src="engine.js"></script><script src="fuerza.js"></script>
+<script src="consejos.js"></script><script src="carreras.js"></script><script src="marcas.js"></script><script src="anio.js"></script><script src="entrada.js"></script><script src="app.js"></script>
+</body></html>

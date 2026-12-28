@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mi cuenta, Fondo</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d43e0"><meta name="robots" content="noindex">
+<link rel="manifest" href="/fondo.webmanifest"><link rel="icon" href="/icono.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/web.css"></head><body class="gate">
+<header id="top"><b>Fondo</b><a class="acc" href="/">Volver al plan</a></header>
+<main class="band acct"><h1>Mi cuenta</h1><p class="soft" id="mail"></p><p class="note" id="msg" role="status" hidden></p>
+<section><h2>Strava</h2><p id="stxt">Comprobando…</p><div class="row" id="sbtn"></div></section>
+<section><h2>Añadir salidas</h2><p>¿Sin Strava? Escribe lo que corriste o sube los archivos GPX o TCX que exportan Garmin, COROS, Suunto, Polar y casi todas las apps.</p>
+<form id="fr"><div class="f2"><label class="l">Fecha<input id="rd" type="date" required></label><label class="l">Hora<input id="rh" type="time" value="08:00" required></label><label class="l">Kilómetros<input id="rk" inputmode="decimal" placeholder="10,2" required></label><label class="l">Tiempo<input id="rt" placeholder="52:30" required></label></div><p class="err" id="re" role="alert"></p><div class="row"><button class="b main" type="submit">Añadir salida</button><button class="b" type="button" id="pick">Subir GPX o TCX</button><input id="file" type="file" accept=".gpx,.tcx" multiple hidden></div></form>
+<div id="runs"></div></section>
+<section><h2>Novedades</h2><div id="news"></div></section>
+<section><h2>Contraseña</h2><form id="fp"><div class="f2"><label class="l">Actual<input id="p0" type="password" autocomplete="current-password" required></label><label class="l">Nueva<input id="p1" type="password" autocomplete="new-password" minlength="10" required></label></div><p class="err" id="pe" role="alert"></p><div><button class="b" type="submit">Cambiar contraseña</button></div></form></section>
+<section><h2>Tus datos</h2><p>Son tuyos: descárgalos cuando quieras o bórralo todo. Más detalles en la <a href="/privacidad">privacidad</a>.</p><div class="row"><a class="b" href="/api/export" download>Descargar mis datos</a><button class="b" id="out">Cerrar sesión</button><button class="b" id="del">Borrar mi cuenta</button></div>
+<form id="fd" hidden><p><b>Se borran tu plan, tus salidas y la conexión con Strava. No se puede deshacer.</b></p><label class="l" style="max-width:320px">Escribe tu contraseña<input id="dp" type="password" autocomplete="current-password" required></label><p class="err" id="de" role="alert"></p><div class="row"><button class="b main" type="submit">Borrar para siempre</button><button class="b" type="button" id="dn">Cancelar</button></div></form></section>
+</main><script src="/importar.js"></script><script src="/cuenta.js"></script></body></html>

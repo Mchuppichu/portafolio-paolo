@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Fondo, tu plan de carrera</title>
+<meta name="description" content="Plan de entrenamiento para correr que se adapta a lo que entrenas de verdad.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d43e0">
+<link rel="manifest" href="/fondo.webmanifest"><link rel="icon" href="/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icono-192.png">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/web.css">
+</head><body class="gate">
+<header id="top"><b>Fondo</b></header>
+<main class="split">
+<section class="hero pitch"><h1>Un plan que cambia contigo</h1><p>Elige carrera y Fondo te monta el camino. Si te cansas, viajas o te saltas una semana, lo recoloca. Siempre te pregunta antes.</p>
+<svg viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#a9bbff" d="M0 80h96v90H0zM504 96h96v74h-96z"/><path fill="#7189f7" d="M182 96h20v74h-20zM288 96h20v74h-20zM394 96h20v74h-20z"/><path fill="#ff5a3c" d="M98 14h82v156H98zM204 14h82v156h-82zM310 14h82v156h-82zM416 14h86v156h-86z"/></svg></section>
+<section class="door">
+<div class="seg" role="group" aria-label="Qué quieres hacer"><button type="button" class="b" id="sIn" aria-pressed="true">Entrar</button><button type="button" class="b" id="sUp" aria-pressed="false">Crear cuenta</button></div>
+<form id="f" novalidate>
+<label class="l">Correo<input id="email" type="email" autocomplete="email" inputmode="email" required></label>
+<label class="l" id="lp">Contraseña<input id="pass" type="password" autocomplete="current-password" required></label>
+<p class="soft s" id="hint" hidden>Al menos 10 caracteres. Mejor si te la guarda el navegador.</p>
+<label class="l" id="lc" hidden>Código de invitación<input id="code" autocomplete="off"></label>
+<label class="ck" id="lk" hidden><input type="checkbox" id="consent"><span>Tengo 16 años o más y acepto que Fondo guarde mis entrenos y sensaciones para hacer mi plan, como explica la <a href="/privacidad">privacidad</a>.</span></label>
+<p class="err" id="err" role="alert"></p>
+<button class="b main" id="go" type="submit">Entrar</button>
+<p><button type="button" class="lk" id="forgot">He olvidado mi contraseña</button></p>
+</form>
+<p class="soft s">Fondo da pautas generales de entrenamiento. No sustituye a un médico ni a un entrenador.</p>
+</section></main>
+<script src="/entrar.js"></script></body></html>
